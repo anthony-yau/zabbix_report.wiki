@@ -1,4 +1,4 @@
-^(select a.`周数`,a.`组名`,a.`IP地址`,m.`用途`,a.`CPU平均利用率`,a.`CPU最大利用率`,b.`内存平均利用率`,b.`内存最大利用率`,d.`TCP平均连接数`,d.`TCP最大连接数`,e.`data分区使用率`,f.`根分区使用率`,i.`C盘使用率`,g.`D盘使用率`,h.`E盘使用率`
+select a.`周数`,a.`组名`,a.`IP地址`,m.`用途`,a.`CPU平均利用率`,a.`CPU最大利用率`,b.`内存平均利用率`,b.`内存最大利用率`,d.`TCP平均连接数`,d.`TCP最大连接数`,e.`data分区使用率`,f.`根分区使用率`,i.`C盘使用率`,g.`D盘使用率`,h.`E盘使用率`
 from ((select i.`周数`,i.`组名`,i.`IP地址`,
 round(avg(i.`CPU_user平均利用率`+j.`CPU_system平均利用率`+k.`CPU_iowait平均利用率`+l.`CPU_softirq平均利用率`),2) as CPU平均利用率,
 round(avg(i.`CPU_user最大利用率`+j.`CPU_system最大利用率`+k.`CPU_iowait最大利用率`+l.`CPU_softirq最大利用率`),2) as CPU最大利用率
@@ -22,11 +22,11 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Linux-数据库服务器',
-	'Linux-负载均衡',
-	'Linux-Mongodb',
-	'Linux-搜索引擎',
-  'Linux-缓存与图片'
+	'Linux-2.0数据库服务器',
+	'Linux-2.0负载均衡',
+	'Linux-2.0Mongodb',
+	'Linux-2.0搜索引擎',
+  'Linux-2.0缓存与图片'
 )
 GROUP BY 
 h.HOST
@@ -50,11 +50,11 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Linux-数据库服务器',
-	'Linux-负载均衡',
-	'Linux-Mongodb',
-	'Linux-搜索引擎',
-  'Linux-缓存与图片'
+	'Linux-2.0数据库服务器',
+	'Linux-2.0负载均衡',
+	'Linux-2.0Mongodb',
+	'Linux-2.0搜索引擎',
+  'Linux-2.0缓存与图片'
 )
 GROUP BY 
 h.HOST
@@ -78,11 +78,11 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Linux-数据库服务器',
-	'Linux-负载均衡',
-	'Linux-Mongodb',
-	'Linux-搜索引擎',
-  'Linux-缓存与图片'
+	'Linux-2.0数据库服务器',
+	'Linux-2.0负载均衡',
+	'Linux-2.0Mongodb',
+	'Linux-2.0搜索引擎',
+  'Linux-2.0缓存与图片'
 )
 GROUP BY 
 h.HOST
@@ -106,11 +106,11 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Linux-数据库服务器',
-	'Linux-负载均衡',
-	'Linux-Mongodb',
-	'Linux-搜索引擎',
-  'Linux-缓存与图片'
+	'Linux-2.0数据库服务器',
+	'Linux-2.0负载均衡',
+	'Linux-2.0Mongodb',
+	'Linux-2.0搜索引擎',
+  'Linux-2.0缓存与图片'
 )
 GROUP BY 
 h.HOST
@@ -138,9 +138,9 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Windows-WEB服务器',
-	'Windows-数据库服务器',
-	'Windows-项目WEB'
+	'Windows-2.0WEB服务器',
+	'Windows-2.0数据库服务器',
+	'Windows-太安堂WEB'
 )
 GROUP BY
 	h.HOST
@@ -159,14 +159,14 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Linux-数据库服务器',
-	'Linux-负载均衡',
-	'Linux-Mongodb',
-	'Linux-搜索引擎',
-  'Linux-缓存与图片',
-	'Windows-WEB服务器',
-	'Windows-数据库服务器',
-	'Windows-项目WEB'
+	'Linux-2.0数据库服务器',
+	'Linux-2.0负载均衡',
+	'Linux-2.0Mongodb',
+	'Linux-2.0搜索引擎',
+  'Linux-2.0缓存与图片',
+	'Windows-2.0WEB服务器',
+	'Windows-2.0数据库服务器',
+	'Windows-太安堂WEB'
 )
 GROUP BY
 	h.HOST) as b
@@ -186,11 +186,11 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Linux-数据库服务器',
-	'Linux-负载均衡',
-	'Linux-Mongodb',
-  'Linux-缓存与图片',
-	'Linux-搜索引擎'
+	'Linux-2.0数据库服务器',
+	'Linux-2.0负载均衡',
+	'Linux-2.0Mongodb',
+  'Linux-2.0缓存与图片',
+	'Linux-2.0搜索引擎'
 )
 GROUP BY
 	h.HOST 
@@ -210,9 +210,9 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Windows-WEB服务器',
-	'Windows-数据库服务器',
-	'Windows-项目WEB'
+	'Windows-2.0WEB服务器',
+	'Windows-2.0数据库服务器',
+	'Windows-太安堂WEB'
 )
 GROUP BY
 	h.HOST) as d 
@@ -231,11 +231,11 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Linux-数据库服务器',
-	'Linux-负载均衡',
-	'Linux-Mongodb',
-  'Linux-缓存与图片',
-	'Linux-搜索引擎'
+	'Linux-2.0数据库服务器',
+	'Linux-2.0负载均衡',
+	'Linux-2.0Mongodb',
+  'Linux-2.0缓存与图片',
+	'Linux-2.0搜索引擎'
 )
 GROUP BY
 	h.HOST) as e
@@ -254,11 +254,11 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Linux-数据库服务器',
-	'Linux-负载均衡',
-	'Linux-Mongodb',
-  'Linux-缓存与图片',
-	'Linux-搜索引擎'
+	'Linux-2.0数据库服务器',
+	'Linux-2.0负载均衡',
+	'Linux-2.0Mongodb',
+  'Linux-2.0缓存与图片',
+	'Linux-2.0搜索引擎'
 )
 GROUP BY
 	h.HOST) as f
@@ -277,9 +277,9 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Windows-WEB服务器',
-	'Windows-数据库服务器',
-	'Windows-项目WEB'
+	'Windows-2.0WEB服务器',
+	'Windows-2.0数据库服务器',
+	'Windows-太安堂WEB'
 )
 GROUP BY
 	h.HOST) as i
@@ -298,9 +298,9 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Windows-WEB服务器',
-	'Windows-数据库服务器',
-	'Windows-项目WEB'
+	'Windows-2.0WEB服务器',
+	'Windows-2.0数据库服务器',
+	'Windows-太安堂WEB'
 	
 )
 GROUP BY
@@ -320,9 +320,9 @@ WHERE
 AND hi.clock >= UNIX_TIMESTAMP(DATE_FORMAT((DATE_ADD(now(),INTERVAL -7 DAY)),'%Y%m%d'))
 AND hi.clock < UNIX_TIMESTAMP(DATE_FORMAT(now(),'%Y%m%d'))
 AND g. NAME IN (
-	'Windows-WEB服务器',
-	'Windows-数据库服务器',
-	'Windows-项目WEB'
+	'Windows-2.0WEB服务器',
+	'Windows-2.0数据库服务器',
+	'Windows-太安堂WEB'
 )
 GROUP BY
 	h.HOST) as h
@@ -331,4 +331,4 @@ LEFT JOIN ( SELECT ip,`usage` AS 用途
 from machine_info
 ) as m
 on a.`IP地址`=m.ip
-ORDER BY a.`组名`,a.`IP地址`;)
+ORDER BY a.`组名`,a.`IP地址`;
