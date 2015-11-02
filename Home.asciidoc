@@ -1,4 +1,4 @@
-+select a.`周数`,a.`组名`,a.`IP地址`,m.`用途`,a.`CPU平均利用率`,a.`CPU最大利用率`,b.`内存平均利用率`,b.`内存最大利用率`,d.`TCP平均连接数`,d.`TCP最大连接数`,e.`data分区使用率`,f.`根分区使用率`,i.`C盘使用率`,g.`D盘使用率`,h.`E盘使用率`
+^(select a.`周数`,a.`组名`,a.`IP地址`,m.`用途`,a.`CPU平均利用率`,a.`CPU最大利用率`,b.`内存平均利用率`,b.`内存最大利用率`,d.`TCP平均连接数`,d.`TCP最大连接数`,e.`data分区使用率`,f.`根分区使用率`,i.`C盘使用率`,g.`D盘使用率`,h.`E盘使用率`
 from ((select i.`周数`,i.`组名`,i.`IP地址`,
 round(avg(i.`CPU_user平均利用率`+j.`CPU_system平均利用率`+k.`CPU_iowait平均利用率`+l.`CPU_softirq平均利用率`),2) as CPU平均利用率,
 round(avg(i.`CPU_user最大利用率`+j.`CPU_system最大利用率`+k.`CPU_iowait最大利用率`+l.`CPU_softirq最大利用率`),2) as CPU最大利用率
@@ -331,4 +331,4 @@ LEFT JOIN ( SELECT ip,`usage` AS 用途
 from machine_info
 ) as m
 on a.`IP地址`=m.ip
-ORDER BY a.`组名`,a.`IP地址`;+
+ORDER BY a.`组名`,a.`IP地址`;)
